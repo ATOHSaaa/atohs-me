@@ -28,16 +28,6 @@ const recentBlogPosts = pickRecentBlogPosts(allPosts, HOME_BENTO_BLOG_MAX);
       fetchpriority="high"
     />
     <h1 class="home-bento-profile-name">atohs</h1>
-    <p class="home-bento-profile-meta">
-      <span class="home-bento-profile-meta-ja" lang="ja">
-        <span>伊藤</span>
-        <span>祥太</span>
-      </span>
-      （<span class="home-bento-profile-meta-ja" lang="en">
-        <span>ITO</span>
-        <span>SHOTA</span>
-      </span>）
-    </p>
     <div class="home-bento-profile-intro">
       <p class="home-bento-profile-detail">
         うちらの代でインターネットをよくしていかなくっちゃ✌️
@@ -54,6 +44,7 @@ const recentBlogPosts = pickRecentBlogPosts(allPosts, HOME_BENTO_BLOG_MAX);
       <div class="home-bento-card__head">
         <span class="home-bento-card__icon" aria-hidden="true">📰</span>
         <span class="home-bento-card__title">Blog</span>
+        <span class="home-bento-card__sub" aria-hidden="true"></span>
       </div>
       <ul class="home-bento-blog-list" data-home-bento-blog-list aria-label="最近のブログ記事">
         {
@@ -247,10 +238,214 @@ const recentBlogPosts = pickRecentBlogPosts(allPosts, HOME_BENTO_BLOG_MAX);
     </span>
   </a>
     </section>
+
+    <div class="home-bento-interests">
+      <h2 id="home-bento-interests-heading" class="home-bento-interests-heading" lang="en">
+        Interests
+      </h2>
+      <section class="home-bento home-bento--interests" aria-labelledby="home-bento-interests-heading">
+        <article
+          class="home-bento-card home-bento-card--novel home-bento-interest"
+          data-home-bento-interest
+        >
+          <button
+            type="button"
+            class="home-bento-interest__toggle"
+            aria-expanded="false"
+            aria-controls="home-bento-interest-detail-novel"
+          >
+            <span class="home-bento-card__inner">
+              <span class="home-bento-card__icon" aria-hidden="true">
+                <span class="home-bento-card__mark">
+                  <Icon name="bookOpen" />
+                </span>
+              </span>
+              <span class="home-bento-card__title" lang="en">Literature</span>
+              <span class="home-bento-card__sub" aria-hidden="true"></span>
+            </span>
+          </button>
+          <div
+            class="home-bento-interest__detail-panel"
+            aria-hidden="true"
+            data-home-bento-interest-panel
+          >
+            <div id="home-bento-interest-detail-novel" class="home-bento-interest__detail">
+              <p>
+                小説を読むのも書くのも好きです。大学では日本語日本文学を専攻し、卒業論文は太宰治について書きました。2016年から文芸Webメディア「蓼食う本の虫」を運営していて、小説執筆のためのツール集「tadeku-tools」も同じ文脈で公開しています。
+              </p>
+            </div>
+          </div>
+        </article>
+        <article
+          class="home-bento-card home-bento-card--kotoba home-bento-interest"
+          data-home-bento-interest
+        >
+          <button
+            type="button"
+            class="home-bento-interest__toggle"
+            aria-expanded="false"
+            aria-controls="home-bento-interest-detail-kotoba"
+          >
+            <span class="home-bento-card__inner">
+              <span class="home-bento-card__icon" aria-hidden="true">
+                <span class="home-bento-card__mark">
+                  <Icon name="language" />
+                </span>
+              </span>
+              <span class="home-bento-card__title" lang="en">Language</span>
+              <span class="home-bento-card__sub" aria-hidden="true"></span>
+            </span>
+          </button>
+          <div
+            class="home-bento-interest__detail-panel"
+            aria-hidden="true"
+            data-home-bento-interest-panel
+          >
+            <div id="home-bento-interest-detail-kotoba" class="home-bento-interest__detail">
+              <p>
+                ことばの使い分けや意味のずれにわくわくします。大学の類義語の授業で「にぎる」と「つかむ」を掘ったのがきっかけで、略語や連濁など身近な例を論じる『自然言語演習』、世の中の表現を拾う『自然言語狩り』という同人誌も作ってきました。
+              </p>
+            </div>
+          </div>
+        </article>
+        <article
+          class="home-bento-card home-bento-card--photo home-bento-interest"
+          data-home-bento-interest
+        >
+          <button
+            type="button"
+            class="home-bento-interest__toggle"
+            aria-expanded="false"
+            aria-controls="home-bento-interest-detail-photo"
+          >
+            <span class="home-bento-card__inner">
+              <span class="home-bento-card__icon" aria-hidden="true">
+                <span class="home-bento-card__mark">
+                  <Icon name="camera" />
+                </span>
+              </span>
+              <span class="home-bento-card__title" lang="en">Photo</span>
+              <span class="home-bento-card__sub" aria-hidden="true"></span>
+            </span>
+          </button>
+          <div
+            class="home-bento-interest__detail-panel"
+            aria-hidden="true"
+            data-home-bento-interest-panel
+          >
+            <div id="home-bento-interest-detail-photo" class="home-bento-interest__detail">
+              <p>
+                写真を撮るのが趣味です。CanonとFujifilmのボディに、望遠系のレンズを載せて使い分けています。演劇の公演写真を撮ることもあります。
+              </p>
+            </div>
+          </div>
+        </article>
+        <article
+          class="home-bento-card home-bento-card--osake home-bento-interest"
+          data-home-bento-interest
+        >
+          <button
+            type="button"
+            class="home-bento-interest__toggle"
+            aria-expanded="false"
+            aria-controls="home-bento-interest-detail-osake"
+          >
+            <span class="home-bento-card__inner">
+              <span class="home-bento-card__icon" aria-hidden="true">
+                <span class="home-bento-card__mark">
+                  <Icon name="wineGlass" />
+                </span>
+              </span>
+              <span class="home-bento-card__title" lang="en">Alcohol</span>
+              <span class="home-bento-card__sub" aria-hidden="true"></span>
+            </span>
+          </button>
+          <div
+            class="home-bento-interest__detail-panel"
+            aria-hidden="true"
+            data-home-bento-interest-panel
+          >
+            <div id="home-bento-interest-detail-osake" class="home-bento-interest__detail">
+              <p>
+                お酒を飲むのが好きです。飲み会ではとりあえず生、二杯目以降はハイボールが多め。ウイスキーはそこにあるもので足りて、家ではバーボンやペットボトル派もあります。ビールは金麦など、日本酒・焼酎・ワインも幅広く飲みます。
+              </p>
+            </div>
+          </div>
+        </article>
+        <article
+          class="home-bento-card home-bento-card--web home-bento-interest"
+          data-home-bento-interest
+        >
+          <button
+            type="button"
+            class="home-bento-interest__toggle"
+            aria-expanded="false"
+            aria-controls="home-bento-interest-detail-web"
+          >
+            <span class="home-bento-card__inner">
+              <span class="home-bento-card__icon" aria-hidden="true">
+                <span class="home-bento-card__mark">
+                  <Icon name="globe" />
+                </span>
+              </span>
+              <span class="home-bento-card__title" lang="en">Web</span>
+              <span class="home-bento-card__sub" aria-hidden="true"></span>
+            </span>
+          </button>
+          <div
+            class="home-bento-interest__detail-panel"
+            aria-hidden="true"
+            data-home-bento-interest-panel
+          >
+            <div id="home-bento-interest-detail-web" class="home-bento-interest__detail">
+              <p>
+                Webが好きです。言い換えるならインターネットが好き、くらいの気持ちです。WordPressを用いたサイト制作・運営を10年ほどやってきて、いまはAstroやNext.jsなどを使って自分のサイトや道具も作っています。HTML/CSS/JavaScriptは、ちょっと書ける程度です。
+              </p>
+            </div>
+          </div>
+        </article>
+        <article
+          class="home-bento-card home-bento-card--theater home-bento-interest"
+          data-home-bento-interest
+        >
+          <button
+            type="button"
+            class="home-bento-interest__toggle"
+            aria-expanded="false"
+            aria-controls="home-bento-interest-detail-theater"
+          >
+            <span class="home-bento-card__inner">
+              <span class="home-bento-card__icon" aria-hidden="true">
+                <span class="home-bento-card__mark">
+                  <Icon name="masksTheater" />
+                </span>
+              </span>
+              <span class="home-bento-card__title" lang="en">Drama</span>
+              <span class="home-bento-card__sub" aria-hidden="true"></span>
+            </span>
+          </button>
+          <div
+            class="home-bento-interest__detail-panel"
+            aria-hidden="true"
+            data-home-bento-interest-panel
+          >
+            <div id="home-bento-interest-detail-theater" class="home-bento-interest__detail">
+              <p>
+                大学時代は演劇部に所属していました。卒業後は熊本の転回社の手伝いを続けていて、Webや出演、打ち上げのご飯づくりも担当します。2025年からは月1回、戯曲を読むリーディングワークショップのファシリテーターもしています。
+              </p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </div>
   </div>
 </div>
 
 <script>
+  function isHomeBentoBlogCompact() {
+    return window.matchMedia('(max-width: 879px)').matches;
+  }
+
   function alignBlogHeadToStats(card: HTMLElement) {
     const statsHead = document.querySelector<HTMLElement>(
       '.home-bento-card--stats .home-bento-card__head',
@@ -264,7 +459,18 @@ const recentBlogPosts = pickRecentBlogPosts(allPosts, HOME_BENTO_BLOG_MAX);
     const blogHead = card.querySelector<HTMLElement>('.home-bento-card__head');
     const blogIcon = card.querySelector<HTMLElement>('.home-bento-card__icon');
     const blogTitle = card.querySelector<HTMLElement>('.home-bento-card__title');
-    if (!statsHead || !blogHead) return;
+    if (!blogHead) return;
+
+    if (isHomeBentoBlogCompact()) {
+      blogHead.style.height = '';
+      blogHead.style.minHeight = '';
+      blogHead.style.maxHeight = '';
+      if (blogIcon) blogIcon.style.fontSize = '';
+      if (blogTitle) blogTitle.style.fontSize = '';
+      return;
+    }
+
+    if (!statsHead) return;
 
     const height = statsHead.getBoundingClientRect().height;
     if (height <= 0) return;
@@ -282,54 +488,50 @@ const recentBlogPosts = pickRecentBlogPosts(allPosts, HOME_BENTO_BLOG_MAX);
   }
 
   function fitHomeBentoBlogList(card: HTMLElement) {
-    const inner = card.querySelector<HTMLElement>('.home-bento-card__inner');
     const list = card.querySelector<HTMLUListElement>('[data-home-bento-blog-list]');
-    if (!inner || !list) return;
+    if (!list) return;
 
     const items = [...list.querySelectorAll<HTMLLIElement>('.home-bento-blog-list__item')];
     if (items.length === 0) return;
 
-    const maxBottom = () => {
-      const innerStyle = getComputedStyle(inner);
-      const cardStyle = getComputedStyle(card);
-      const padBottom = Number.parseFloat(innerStyle.paddingBottom) || 0;
-      const borderBottom = Number.parseFloat(cardStyle.borderBottomWidth) || 0;
-      return (
-        Math.min(
-          inner.getBoundingClientRect().bottom - padBottom,
-          card.getBoundingClientRect().bottom - borderBottom,
-        ) - 8
-      );
-    };
+    list.style.rowGap = '';
+    for (const item of items) item.hidden = false;
 
-    const visibleItemsFit = (visible: number) => {
-      const bottom = maxBottom();
-      for (let i = 0; i < visible; i += 1) {
-        if (items[i].hidden) return false;
-        if (items[i].getBoundingClientRect().bottom > bottom) return false;
-      }
-      return true;
-    };
+    const listStyle = getComputedStyle(list);
+    const padTop = Number.parseFloat(listStyle.paddingTop) || 0;
+    const padBottom = Number.parseFloat(listStyle.paddingBottom) || 0;
+    const gap = Number.parseFloat(listStyle.rowGap) || Number.parseFloat(listStyle.gap) || 0;
+    const available = list.clientHeight - padTop - padBottom;
+    if (available <= 0) return;
 
-    for (const item of items) {
-      item.hidden = true;
-    }
-
-    let visible = 0;
+    const heights = items.map((item) => {
+      const style = getComputedStyle(item);
+      const margin =
+        (Number.parseFloat(style.marginTop) || 0) + (Number.parseFloat(style.marginBottom) || 0);
+      return item.getBoundingClientRect().height + margin;
+    });
+    let used = 0;
+    let count = 0;
     for (let i = 0; i < items.length; i += 1) {
-      items[i].hidden = false;
-      visible += 1;
-      if (!visibleItemsFit(visible)) {
-        items[i].hidden = true;
-        visible -= 1;
-        break;
-      }
+      const next = used + (count > 0 ? gap : 0) + heights[i];
+      if (next > available - 1) break;
+      used = next;
+      count += 1;
     }
 
-    while (visible > 0 && !visibleItemsFit(visible)) {
-      items[visible - 1].hidden = true;
-      visible -= 1;
+    if (count > 1) count -= 1;
+
+    const content = heights.slice(0, count).reduce((sum, height) => sum + height, 0);
+    const gapCount = count - 1;
+    if (gapCount > 0) {
+      const loose = (available - content) / gapCount;
+      const nextGap = Math.min(Math.max(gap, loose), 12);
+      list.style.rowGap = `${nextGap}px`;
     }
+
+    items.forEach((item, index) => {
+      item.hidden = index >= count;
+    });
   }
 
   function scheduleHomeBentoBlogListFit(card: HTMLElement) {
@@ -354,6 +556,9 @@ const recentBlogPosts = pickRecentBlogPosts(allPosts, HOME_BENTO_BLOG_MAX);
         observer.observe(card);
         const stats = document.querySelector('.home-bento-card--stats');
         if (stats) observer.observe(stats);
+        window
+          .matchMedia('(max-width: 879px)')
+          .addEventListener('change', () => fit(), { passive: true });
         window.addEventListener('resize', fit, { passive: true });
         document.fonts?.ready.then(fit);
       }
@@ -392,10 +597,181 @@ const recentBlogPosts = pickRecentBlogPosts(allPosts, HOME_BENTO_BLOG_MAX);
       });
   }
 
+  const homeBentoGridMotion = {
+    duration: 340,
+    easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+  } as const;
+
+  const homeBentoGridPeerAnimations = new WeakMap<HTMLElement, Animation>();
+
+  /** レイアウト変更前に呼び、変更直後に返した関数を実行して同グリッド内の他カードを FLIP する */
+  function prepareHomeBentoGridPeerFlip(movingCard: HTMLElement): (() => void) | undefined {
+    const grid = movingCard.closest('.home-bento');
+    if (!grid) return undefined;
+
+    const peers = [...grid.children].filter(
+      (el): el is HTMLElement => el instanceof HTMLElement && el !== movingCard,
+    );
+    if (peers.length === 0) return undefined;
+
+    const firstRects = new Map(peers.map((el) => [el, el.getBoundingClientRect()]));
+
+    return () => {
+      peers.forEach((el) => {
+        const before = firstRects.get(el);
+        if (!before) return;
+
+        const after = el.getBoundingClientRect();
+        const dx = before.left - after.left;
+        const dy = before.top - after.top;
+        if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) return;
+
+        homeBentoGridPeerAnimations.get(el)?.cancel();
+
+        const deltaTransform = `translate(${dx}px, ${dy}px)`;
+        el.style.transform = deltaTransform;
+        el.classList.add('is-bento-grid-shifting');
+
+        const shift = el.animate(
+          [{ transform: deltaTransform }, { transform: 'translate(0px, 0px)' }],
+          homeBentoGridMotion,
+        );
+        homeBentoGridPeerAnimations.set(el, shift);
+
+        const clear = () => {
+          if (homeBentoGridPeerAnimations.get(el) === shift) {
+            homeBentoGridPeerAnimations.delete(el);
+          }
+          el.style.transform = '';
+          el.classList.remove('is-bento-grid-shifting');
+        };
+        shift.onfinish = clear;
+        shift.oncancel = clear;
+      });
+    };
+  }
+
+  function initHomeBentoInterests() {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    document.querySelectorAll<HTMLElement>('[data-home-bento-interest]').forEach((card) => {
+      const toggle = card.querySelector<HTMLButtonElement>('.home-bento-interest__toggle');
+      const panel = card.querySelector<HTMLElement>('[data-home-bento-interest-panel]');
+      if (!toggle || !panel) return;
+      if (card.dataset.homeBentoInterestInit === 'true') return;
+      card.dataset.homeBentoInterestInit = 'true';
+
+      let motion: Animation | undefined;
+
+      const face = () => ({
+        icon: card.querySelector<HTMLElement>('.home-bento-card__icon'),
+        title: card.querySelector<HTMLElement>('.home-bento-card__title'),
+        inner: card.querySelector<HTMLElement>('.home-bento-interest__toggle .home-bento-card__inner'),
+      });
+
+      const freezeFace = () => {
+        const { icon, title, inner } = face();
+        if (!icon || !title || !inner) return;
+        const iconStyle = getComputedStyle(icon);
+        const titleStyle = getComputedStyle(title);
+        const innerStyle = getComputedStyle(inner);
+        icon.style.fontSize = iconStyle.fontSize;
+        title.style.fontSize = titleStyle.fontSize;
+        inner.style.padding = innerStyle.padding;
+        inner.style.gap = innerStyle.gap;
+      };
+
+      const settleExpandedFace = () => {
+        const { inner } = face();
+        if (inner) inner.style.transform = 'none';
+      };
+
+      const unfreezeFace = () => {
+        const { icon, title, inner } = face();
+        if (icon) icon.style.fontSize = '';
+        if (title) title.style.fontSize = '';
+        if (inner) {
+          inner.style.padding = '';
+          inner.style.gap = '';
+          inner.style.transform = '';
+        }
+      };
+
+      const setExpanded = (open: boolean) => {
+        if (card.classList.contains('is-expanded') === open && !motion) return;
+
+        if (!card.classList.contains('is-expanded')) {
+          freezeFace();
+        }
+
+        const first = card.getBoundingClientRect();
+        const radius = getComputedStyle(card).borderRadius;
+        const runPeerFlip = reduceMotion ? undefined : prepareHomeBentoGridPeerFlip(card);
+        motion?.cancel();
+        if (!reduceMotion) card.classList.add('is-animating');
+        card.classList.toggle('is-expanded', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        panel.setAttribute('aria-hidden', open ? 'false' : 'true');
+        runPeerFlip?.();
+        if (reduceMotion) {
+          card.classList.remove('is-animating');
+          if (open) settleExpandedFace();
+          else unfreezeFace();
+          return;
+        }
+
+        const last = card.getBoundingClientRect();
+        motion = card.animate(
+          [
+            {
+              width: `${first.width}px`,
+              height: `${first.height}px`,
+              transform: `translate(${first.left - last.left}px, ${first.top - last.top}px)`,
+              borderRadius: radius,
+            },
+            {
+              width: `${last.width}px`,
+              height: `${last.height}px`,
+              transform: 'translate(0px, 0px)',
+              borderRadius: radius,
+            },
+          ],
+          homeBentoGridMotion,
+        );
+        const done = () => {
+          card.classList.remove('is-animating');
+          motion = undefined;
+          if (card.classList.contains('is-expanded')) {
+            settleExpandedFace();
+          } else {
+            unfreezeFace();
+          }
+        };
+        motion.onfinish = done;
+        motion.oncancel = () => {
+          card.classList.remove('is-animating');
+        };
+      };
+
+      toggle.addEventListener('click', (event) => {
+        event.stopPropagation();
+        setExpanded(!card.classList.contains('is-expanded'));
+      });
+
+      card.addEventListener('click', (event) => {
+        if (!card.classList.contains('is-expanded')) return;
+        if (event.target instanceof Element && event.target.closest('a[href]')) return;
+        setExpanded(false);
+      });
+    });
+  }
+
   initHomeBentoBlogList();
   initHomeBentoCat();
+  initHomeBentoInterests();
   document.addEventListener('astro:page-load', () => {
     initHomeBentoBlogList();
     initHomeBentoCat();
+    initHomeBentoInterests();
   });
 </script>

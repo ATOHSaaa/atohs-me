@@ -52,7 +52,7 @@
     "Yu Gothic UI", "Yu Gothic", "Meiryo", sans-serif;
   --font-mono:
     ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-  --width-content: 680px;
+  --width-content: 760px;
   --font-size-blog-title: 1.65em;
   /** ヘッダー内要素の最大幅（本文より広く、超ワイド画面では左右に余白） */
   --width-header: 1200px;

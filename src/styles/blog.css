@@ -4,11 +4,13 @@
    ========================================================================== */
 
 :root {
-  --width-blog-content: 680px;
+  --width-blog-content: var(--width-content);
   --width-blog-toc: 280px;
   --width-blog-share-rail: 44px;
+  --blog-layout-column-gap: 32px;
   --width-blog-layout: calc(
-    var(--width-blog-share-rail) + 40px + var(--width-blog-content) + 40px +
+    var(--width-blog-share-rail) + var(--blog-layout-column-gap) +
+      var(--width-blog-content) + var(--blog-layout-column-gap) +
       var(--width-blog-toc)
   );
 }
@@ -168,7 +170,9 @@ h1.blog-title {
   }
 
   .main:not(.blog-main) {
-    --blog-main-inline-offset: calc(var(--width-blog-share-rail) + 40px);
+    --blog-main-inline-offset: calc(
+      var(--width-blog-share-rail) + var(--blog-layout-column-gap)
+    );
     padding-left: var(--blog-main-inline-offset);
     padding-right: var(--blog-main-inline-offset);
     box-sizing: border-box;
@@ -600,7 +604,7 @@ a.blog-tag:hover {
 .blog-body {
   color: var(--color-text);
   font-size: 16px;
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: 0.04em;
   text-align: justify;
   text-justify: inter-character;
@@ -982,7 +986,9 @@ a.blog-tag:hover {
 @media (min-width: 1080px) {
   .main.blog-main > .recent-blog-posts {
     width: var(--width-blog-content);
-    margin-left: calc(var(--width-blog-share-rail) + 40px);
+    margin-left: calc(
+      var(--width-blog-share-rail) + var(--blog-layout-column-gap)
+    );
     margin-right: auto;
   }
 }
@@ -1213,7 +1219,7 @@ a.blog-tag:hover {
       var(--width-blog-share-rail) minmax(0, var(--width-blog-content))
       minmax(0, var(--width-blog-toc));
     grid-template-rows: auto auto auto;
-    column-gap: 40px;
+    column-gap: var(--blog-layout-column-gap);
     align-items: start;
   }
 

@@ -7,9 +7,15 @@ import {
 } from '@fortawesome/free-brands-svg-icons';
 import {
   faArrowUpRightFromSquare,
+  faBookOpen,
+  faCamera,
   faCheck,
+  faGlobe,
+  faLanguage,
   faLink,
+  faMasksTheater,
   faShuffle,
+  faWineGlass,
 } from '@fortawesome/free-solid-svg-icons';
 
 /** CDN の all.css を使わず、利用アイコンだけバンドルする */
@@ -24,6 +30,12 @@ const ICON_DEFINITIONS = {
   externalLink: faArrowUpRightFromSquare,
   check: faCheck,
   shuffle: faShuffle,
+  bookOpen: faBookOpen,
+  language: faLanguage,
+  camera: faCamera,
+  wineGlass: faWineGlass,
+  globe: faGlobe,
+  masksTheater: faMasksTheater,
 } as const satisfies Record<string, IconDefinition>;
 
 export type IconName = keyof typeof ICON_DEFINITIONS;
