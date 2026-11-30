@@ -1,18 +1,20 @@
 import { visit } from 'unist-util-visit';
+import { getTwitterEmbedQuoteSync } from './twitter-oembed-cache.js';
+import { renderTwitterEmbedHtml } from './render-twitter-embed-html.js';
 
 const TWITTER_STATUS_URL =
   /^https?:\/\/(?:twitter\.com|x\.com)\/[A-Za-z0-9_]+\/status\/\d+(?:\?.*)?$/;
 
 function normalizeTwitterUrl(url) {
   const match = url.match(
-    /^(https?:\/\/(?:twitter\.com|x\.com)\/[A-Za-z0-9_]+\/status\/\d+)/
+    /^(https?:\/\/(?:twitter\.com|x\.com)\/[A-Za-z0-9_]+\/status\/\d+)/,
   );
   return match?.[1] ?? null;
 }
 
 function getStandaloneTwitterUrl(paragraph) {
   const children = paragraph.children.filter(
-    (child) => !(child.type === 'text' && !child.value.trim())
+    (child) => !(child.type === 'text' && !child.value.trim()),
   );
 
   if (children.length !== 1) {
@@ -32,13 +34,6 @@ function getStandaloneTwitterUrl(paragraph) {
   return null;
 }
 
-function createTwitterEmbed(url) {
-  return {
-    type: 'html',
-    value: `<div class="twitter-embed"><blockquote class="twitter-tweet" data-align="center"><a href="${url}"></a></blockquote></div>`,
-  };
-}
-
 /**
  * 段落内に単独で書かれた Twitter / X の投稿 URL を埋め込みに変換する remark プラグイン。
  */
@@ -50,7 +45,11 @@ export function remarkTwitterEmbeds() {
       const url = getStandaloneTwitterUrl(node);
       if (!url || !TWITTER_STATUS_URL.test(url)) return;
 
-      parent.children[index] = createTwitterEmbed(url);
+      const quote = getTwitterEmbedQuoteSync(url);
+      parent.children[index] = {
+        type: 'html',
+        value: renderTwitterEmbedHtml(url, quote),
+      };
     });
   };
 }

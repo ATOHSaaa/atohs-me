@@ -17,7 +17,7 @@ interface Props {
   ogUrl?: string;
   ogImage?: string;
   ogSiteName?: string;
-  /** 記事内 X 埋め込み用（preconnect のみ。widgets.js はページ側で読み込む） */
+  /** @deprecated レイアウトでは未使用（互換用） */
   twitterEmbeds?: boolean;
   /** メモなど検索避けページ用 */
   robotsNoindex?: boolean;
@@ -145,14 +145,6 @@ await import('../styles/blog.css');
       type="image/webp"
       fetchpriority="high"
     />
-    {
-      twitterEmbeds && (
-        <>
-          <link rel="preconnect" href="https://syndication.twitter.com" />
-          <link rel="preconnect" href="https://platform.twitter.com" />
-        </>
-      )
-    }
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag() {

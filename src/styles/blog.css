@@ -602,6 +602,8 @@ a.blog-tag:hover {
 }
 
 .blog-body {
+  --blog-twitter-embed-max-width: 440px; /* twitter-embed-constants.js の TWITTER_EMBED_WIDTH */
+  --blog-content-image-max-height: min(75dvh, 42rem);
   color: var(--color-text);
   font-size: 16px;
   font-weight: 400;
@@ -846,9 +848,10 @@ a.blog-tag:hover {
 
 .blog-body img {
   display: block;
-  width: 100%;
-  max-width: 550px;
+  width: auto;
+  max-width: min(100%, 550px);
   height: auto;
+  max-height: var(--blog-content-image-max-height);
   margin: 2.5em auto 3.2em;
   border: 2px solid var(--outline-frame-border);
   border-radius: var(--outline-frame-radius);
@@ -1674,18 +1677,125 @@ a.blog-tag:hover {
 }
 
 .blog-body .twitter-embed {
-  display: flex;
-  justify-content: center;
-  margin: 2.5em 0 3.2em;
+  position: relative;
+  display: block;
+  width: min(100%, var(--blog-twitter-embed-max-width));
+  margin: 2em auto 2.6em;
+}
+
+.blog-body .twitter-embed--height-locked {
+  height: var(--twitter-embed-height);
+  overflow: hidden;
+}
+
+.blog-body .twitter-embed-fallback {
+  width: 100%;
+}
+
+.blog-body .twitter-embed-target {
+  display: none;
+  width: 100%;
+}
+
+.blog-body .twitter-embed-target--prerender {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: -10000px;
+  width: var(--blog-twitter-embed-max-width);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.blog-body .twitter-embed-target--measure {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.blog-body .twitter-embed--show-card .twitter-embed-fallback {
+  display: none;
+}
+
+.blog-body .twitter-embed--height-locked .twitter-embed-target {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+.blog-body .twitter-embed--show-card .twitter-embed-target {
+  display: block;
+}
+
+.blog-body .twitter-embed-quote {
+  width: 100%;
+  margin: 0;
+  padding-left: 1.1em;
+}
+
+.blog-body .twitter-embed-quote p {
+  margin: 0 0 0.75em;
+  line-height: 1.85;
+  white-space: pre-line;
+  text-justify: inter-character;
+}
+
+.blog-body .twitter-embed-quote p:last-child {
+  margin-bottom: 0;
+}
+
+.blog-body .twitter-embed-quote-meta {
+  margin-top: 0.9em;
+  font-size: 0.9em;
+  line-height: 1.6;
+  color: var(--color-text-muted, #666);
+}
+
+[data-theme="dark"] .blog-body .twitter-embed-quote-meta {
+  color: var(--color-text-muted, #b0b0b0);
+}
+
+.blog-body .twitter-embed-quote-meta a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.blog-body .twitter-embed-quote-meta a:hover,
+.blog-body .twitter-embed-quote-meta a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.blog-body .twitter-embed-quote-source {
+  font-weight: 400;
 }
 
 .blog-body
-  .twitter-embed
+  .twitter-embed--show-card
+  :is(blockquote.twitter-tweet, twitter-widget, iframe),
+.blog-body
+  .twitter-embed:not(:has(.twitter-embed-quote))
   :is(blockquote.twitter-tweet, twitter-widget, iframe) {
   margin: 0 !important;
 }
 
 .blog-body
+  .twitter-embed--show-card
+  :is(
+    blockquote.twitter-tweet,
+    twitter-widget,
+    iframe.twitter-tweet-rendered,
+    iframe[id^="twitter-widget"]
+  ),
+.blog-body
+  .twitter-embed:not(:has(.twitter-embed-quote))
   :is(
     blockquote.twitter-tweet,
     twitter-widget,
@@ -1696,8 +1806,6 @@ a.blog-tag:hover {
   margin-left: auto !important;
   margin-right: auto !important;
 }
-
-/* iframe の高さは widgets.js が投稿内容に合わせて付与する（固定 height だと画像付き投稿が切れる） */
 
 /* ==========================================================================
    Share buttons
