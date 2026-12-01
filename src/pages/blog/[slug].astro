@@ -11,6 +11,7 @@ import { createPostDescription } from '../../lib/post-description';
 import { extractBlogTocItems } from '../../lib/blog-toc';
 import { formatDate } from '../../lib/format-date';
 import { postHasTwitterEmbed } from '../../lib/blog-twitter-embed.js';
+import { postHasWikipediaCategoryUrlTool } from '../../lib/wikipedia-category-url.js';
 import { OG_IMAGE_FILENAME } from '../../lib/og-image';
 import RecentBlogPosts from '../../components/RecentBlogPosts.astro';
 import { pickRecentBlogPosts } from '../../lib/blog-posts';
@@ -39,6 +40,7 @@ const ogImage = `https://atohs.me/blog/${post.id}/${OG_IMAGE_FILENAME}`;
 const description = createPostDescription(post.body ?? '');
 const tocItems = extractBlogTocItems(post.body ?? '');
 const hasTwitterEmbed = postHasTwitterEmbed(post.body);
+const hasWikipediaCategoryUrlTool = postHasWikipediaCategoryUrlTool(post.body);
 const footnotes = extractFootnotesFromMarkdown(post.body ?? '');
 ---
 
@@ -93,6 +95,14 @@ const footnotes = extractFootnotesFromMarkdown(post.body ?? '');
         <script>
           import { initBlogTwitterEmbeds } from '../../lib/blog-twitter-embeds.client.js';
           initBlogTwitterEmbeds();
+        </script>
+      )
+    }
+    {
+      hasWikipediaCategoryUrlTool && (
+        <script>
+          import { initWikipediaCategoryUrlTools } from '../../lib/blog-wikipedia-category-url.client.js';
+          initWikipediaCategoryUrlTools();
         </script>
       )
     }

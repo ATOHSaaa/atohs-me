@@ -1498,6 +1498,105 @@ a.blog-tag:hover {
   min-width: 0;
 }
 
+.blog-body .wikipedia-category-url-tool {
+  margin: 1.6em 0 2em;
+  padding: 18px 20px;
+  border: var(--color-border-strong) solid 2px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg);
+}
+
+.blog-body .wikipedia-category-url-tool-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.blog-body .wikipedia-category-url-tool-label {
+  font-size: 0.88em;
+  font-weight: 700;
+}
+
+.blog-body .wikipedia-category-url-tool-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.blog-body .wikipedia-category-url-tool-input {
+  flex: 1 1 12em;
+  min-width: 0;
+  padding: 10px 12px;
+  border: var(--color-border-strong) solid 2px;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+.blog-body .wikipedia-category-url-tool-input:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.blog-body .wikipedia-category-url-tool-submit {
+  flex-shrink: 0;
+  padding: 10px 18px;
+  border: var(--color-border-strong) solid 2px;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-weight: 700;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.blog-body .wikipedia-category-url-tool-submit:hover {
+  background-color: rgba(10, 10, 55, 0.06);
+}
+
+.blog-body .wikipedia-category-url-tool-result {
+  margin: 1em 0 0;
+}
+
+.blog-body .wikipedia-category-url-tool-link {
+  font-weight: 500;
+  word-break: break-all;
+}
+
+.blog-body .wikipedia-category-url-tool-result--inline-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 8px;
+  align-items: start;
+}
+
+.blog-body .wikipedia-category-url-tool-result--inline-copy .wikipedia-category-url-tool-link {
+  min-width: 0;
+  text-underline-offset: 3px;
+}
+
+.blog-body .wikipedia-category-url-tool-copy {
+  margin-top: 2px;
+  padding: 1px 9px;
+  text-decoration: none;
+  border: var(--color-border-strong) solid 2px;
+  border-radius: var(--radius-sm);
+  font-size: 0.8em;
+  line-height: 1.35;
+  font-weight: 800;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.blog-body .wikipedia-category-url-tool-copy:hover {
+  background-color: rgba(10, 10, 55, 0.06);
+}
+
 .blog-body .amazon-card {
   margin: 2em 0 2.4em;
 }

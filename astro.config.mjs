@@ -8,6 +8,7 @@ import { remarkTwitterEmbeds } from './src/lib/remark-twitter-embeds.js';
 import { remarkBracketFootnotes } from './src/lib/remark-bracket-footnotes.js';
 import { remarkAmazonCards } from './src/lib/remark-amazon-cards.js';
 import { remarkLinkCards } from './src/lib/remark-link-cards.js';
+import { remarkWikipediaCategoryUrl } from './src/lib/remark-wikipedia-category-url.js';
 import rehypeSlug from 'rehype-slug';
 import { rehypeExternalLinks } from './src/lib/rehype-external-links.js';
 import { rehypeContentImages } from './src/lib/rehype-content-images.js';
@@ -133,6 +134,7 @@ export default defineConfig({
         remarkAmazonCards,
         remarkLinkCards,
         remarkBracketFootnotes,
+        remarkWikipediaCategoryUrl,
       ],
       rehypePlugins: [rehypeSlug, rehypeExternalLinks, rehypeContentImages],
     }),
