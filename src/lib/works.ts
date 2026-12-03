@@ -58,6 +58,14 @@ export const works: Work[] = [
     image: hanoiPreview,
     featured: true,
   },
+  {
+    slug: '30-book-challenge',
+    title: '30冊チャレンジ',
+    description:
+      '30のお題に1冊ずつ本を選び、表紙が並んだ画像を作るツールです。書影はAmazon Creators APIで検索します。',
+    href: '/works/30-book-challenge/',
+    featured: true,
+  },
 ];
 
 export function getFeaturedWorks(): Work[] {

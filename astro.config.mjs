@@ -114,7 +114,10 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      customPages: ['https://atohs.me/works/hanoi-clicker/'],
+      customPages: [
+        'https://atohs.me/works/hanoi-clicker/',
+        'https://atohs.me/works/30-book-challenge/',
+      ],
       filter: (page) => !/\/og\.png\/?$/.test(new URL(page).pathname),
       serialize(item) {
         const path = new URL(item.url).pathname;

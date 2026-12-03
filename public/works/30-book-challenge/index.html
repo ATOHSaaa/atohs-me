@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>30冊チャレンジ | atohs.me</title>
+    <meta
+      name="description"
+      content="30のお題に1冊ずつ本を選ぶと、表紙が並んだ1枚の画像になります。Amazon Creators APIで書影検索。"
+    />
+    <link rel="canonical" href="https://atohs.me/works/30-book-challenge/" />
+    <meta property="og:url" content="https://atohs.me/works/30-book-challenge/" />
+    <meta property="og:title" content="30冊チャレンジ | atohs.me" />
+    <meta
+      property="og:description"
+      content="30のお題に1冊ずつ本を選ぶと、表紙が並んだ1枚の画像になります。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="top-in">
+        <a class="brand" href="https://atohs.me/works/">
+          <svg viewBox="0 0 38 30" aria-hidden="true">
+            <g fill="currentColor">
+              <rect x="0" y="6" width="5" height="24" rx=".6" />
+              <rect x="6.2" y="2" width="6" height="28" rx=".6" />
+              <rect x="13.4" y="8" width="4.4" height="22" rx=".6" />
+              <rect x="19" y="4" width="5.4" height="26" rx=".6" />
+              <rect x="26" y="5" width="5" height="25" rx=".6" transform="rotate(14 31 30)" />
+            </g>
+          </svg>
+          <span>30冊チャレンジ</span>
+        </a>
+        <a class="top-count" href="#progress"><b id="count-top">0</b> / 30</a>
+      </div>
+    </header>
+
+    <main class="app" id="progress">
+      <h1 class="page-title">30のお題で、あなたの本棚を一枚に</h1>
+      <p class="lead">
+        <a href="https://30.bookshiori.com/" target="_blank" rel="noopener">30 BOOK CHALLENGE</a>
+        を参考にしたツールです。お題ごとに本を選ぶと表紙のコラージュ画像を作れます。選んだ内容はこの端末にだけ保存されます。
+      </p>
+      <div class="progress-bar"><i id="bar"></i></div>
+      <ol id="list" class="list"></ol>
+      <p><button type="button" id="reset" class="link-btn">全部消して、はじめから</button></p>
+      <section class="preview-wrap" id="preview" aria-live="polite"></section>
+      <p class="foot-note">
+        書影検索には Amazon Creators API を使用しています。リンクから購入するとアソシエイトプログラムの対象になる場合があります。
+      </p>
+    </main>
+
+    <div class="make-bar">
+      <div class="make-bar-in">
+        <button type="button" id="make" class="btn primary" disabled>画像にする（0冊）</button>
+      </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
