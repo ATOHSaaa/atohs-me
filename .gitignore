@@ -4,4 +4,5 @@ dist/
 .scrapbox-cache/
 .wrangler/
 .wrangler-dry-run/
+.dev.vars
 src/assets/fonts/

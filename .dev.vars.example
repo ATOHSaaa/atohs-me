@@ -1,0 +1,5 @@
+# ローカル: cp .dev.vars.example .dev.vars を編集し `npx wrangler dev`（要 npm run build）
+# 本番: wrangler secret put <NAME>
+AMAZON_CREATORS_CREDENTIAL_ID=
+AMAZON_CREATORS_CREDENTIAL_SECRET=
+AMAZON_PARTNER_TAG=

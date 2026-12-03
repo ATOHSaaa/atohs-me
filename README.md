@@ -132,7 +132,19 @@ export MEMO_LINK_PHASE3=0
 
 ## デプロイ（Cloudflare Workers）
 
-本番は **Cloudflare Workers の静的アセット**（Worker 名 `atohs-me`、`wrangler.jsonc` の `./dist`）で配信する。GitHub Actions（`.github/workflows/ci.yml`）は **ビルド検証のみ**（push / PR）。Pages への自動デプロイは行わない。
+本番は **Cloudflare Workers**（Worker 名 `atohs-me`、`wrangler.jsonc` の `./dist` 静的アセット + `worker/index.ts`）で配信する。`/api/books/search` は Amazon Creators API へのプロキシ（認証情報は wrangler secret / `.dev.vars`）。GitHub Actions（`.github/workflows/ci.yml`）は **ビルド検証のみ**（push / PR）。Pages への自動デプロイは行わない。
+
+#### 30冊チャレンジ（書影検索）
+
+`/works/30-book-challenge/` の検索には次を Worker に登録する（**リポジトリに含めない**）:
+
+```bash
+npx wrangler secret put AMAZON_CREATORS_CREDENTIAL_ID
+npx wrangler secret put AMAZON_CREATORS_CREDENTIAL_SECRET
+npx wrangler secret put AMAZON_PARTNER_TAG
+```
+
+ローカル検証: `.dev.vars.example` を `.dev.vars` にコピーして値を入れ、`npm run build` のあと `npx wrangler dev`。
 
 ### 初回・ローカルからのデプロイ
 

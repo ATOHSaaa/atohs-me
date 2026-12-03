@@ -1,13 +1,15 @@
 {
-  // Cloudflare Workers（静的アセットのみ）。Worker スクリプトは不要。
-  // 認証: CLOUDFLARE_API_TOKEN（リポジトリに含めない）
-  // アカウント ID: npm run ship / deploy:cf が scripts/cloudflare-account-id.sh で付与（環境変数で上書き可）
+  // Cloudflare Workers（静的 dist + API Worker）。認証: CLOUDFLARE_API_TOKEN
+  // アカウント ID: npm run ship / deploy:cf が scripts/cloudflare-account-id.sh で付与
+  // Creators API: wrangler secret put AMAZON_CREATORS_CREDENTIAL_ID など（README 参照）
   "name": "atohs-me",
+  "main": "worker/index.ts",
   "compatibility_date": "2025-06-01",
   "assets": {
     "directory": "./dist",
-    // Astro dist は directory 形式（page/index.html）。GitHub Pages と同様に 404.html を返す。
-    // 末尾スラッシュ 301 はビルド後の dist/_redirects（generate-cloudflare-redirects.mjs）で付与。
+    "binding": "ASSETS",
+    // Creators API プロキシのみ Worker を先に通す
+    "run_worker_first": ["/api/*"],
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   }
