@@ -21,12 +21,23 @@ const recentBlogPosts = pickRecentBlogPosts(allPosts, HOME_BENTO_BLOG_MAX);
 
 <div class="home-bento-layout">
   <aside class="home-bento-sidebar" aria-label="プロフィール">
-    <SiteLogo
-      class="home-bento-profile-icon"
-      decoding="sync"
-      loading="eager"
-      fetchpriority="high"
-    />
+    <div class="home-bento-profile-unit">
+      <span class="home-bento-profile-speech" aria-hidden="true"></span>
+      <button
+        type="button"
+        class="home-bento-profile-icon-button"
+        data-home-bento-profile
+        aria-expanded="false"
+        aria-label="プロフィールアイコン"
+      >
+        <SiteLogo
+          class="home-bento-profile-icon"
+          decoding="sync"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </button>
+    </div>
     <h1 class="home-bento-profile-name">atohs</h1>
     <div class="home-bento-profile-intro">
       <p class="home-bento-profile-detail">
@@ -259,7 +270,7 @@ const recentBlogPosts = pickRecentBlogPosts(allPosts, HOME_BENTO_BLOG_MAX);
     const blogHead = card.querySelector<HTMLElement>('.home-bento-card__head');
     const blogIcon = card.querySelector<HTMLElement>('.home-bento-card__icon');
     const blogTitle = card.querySelector<HTMLElement>('.home-bento-card__title');
-    if (!blogHead) return;
+    if (!blogHead || !statsHead) return;
 
     if (isHomeBentoBlogCompact()) {
       blogHead.style.height = '';
@@ -269,8 +280,6 @@ const recentBlogPosts = pickRecentBlogPosts(allPosts, HOME_BENTO_BLOG_MAX);
       if (blogTitle) blogTitle.style.fontSize = '';
       return;
     }
-
-    if (!statsHead) return;
 
     const height = statsHead.getBoundingClientRect().height;
     if (height <= 0) return;
@@ -367,6 +376,57 @@ const recentBlogPosts = pickRecentBlogPosts(allPosts, HOME_BENTO_BLOG_MAX);
     });
   }
 
+  const HOME_BENTO_PROFILE_SPEECHES = [
+    'やっほ〜！✌️',
+    'よろしく〜！👋',
+    'あとーすです✌️',
+    'がんばるぞ〜💪',
+    'ねむい……😴',
+  ] as const;
+
+  function pickHomeBentoProfileSpeech(last?: string) {
+    const pool = last
+      ? HOME_BENTO_PROFILE_SPEECHES.filter((line) => line !== last)
+      : [...HOME_BENTO_PROFILE_SPEECHES];
+    return pool[Math.floor(Math.random() * pool.length)] ?? HOME_BENTO_PROFILE_SPEECHES[0];
+  }
+
+  function initHomeBentoProfile() {
+    document
+      .querySelectorAll<HTMLButtonElement>(
+        '.home-bento-profile-icon-button[data-home-bento-profile]',
+      )
+      .forEach((button) => {
+        if (button.dataset.homeBentoProfileInit === 'true') return;
+        button.dataset.homeBentoProfileInit = 'true';
+
+        let hideTimer: ReturnType<typeof setTimeout> | undefined;
+        let lastSpeech: string | undefined;
+
+        button.addEventListener('click', () => {
+          const unit = button.closest('.home-bento-profile-unit');
+          if (!unit) return;
+          const speech = unit.querySelector('.home-bento-profile-speech');
+
+          if (hideTimer !== undefined) clearTimeout(hideTimer);
+
+          lastSpeech = pickHomeBentoProfileSpeech(lastSpeech);
+          if (speech) speech.textContent = lastSpeech;
+
+          unit.classList.add('is-speech-visible');
+          button.setAttribute('aria-expanded', 'true');
+          speech?.setAttribute('aria-hidden', 'false');
+
+          hideTimer = setTimeout(() => {
+            unit.classList.remove('is-speech-visible');
+            button.setAttribute('aria-expanded', 'false');
+            speech?.setAttribute('aria-hidden', 'true');
+            hideTimer = undefined;
+          }, 2000);
+        });
+      });
+  }
+
   function initHomeBentoCat() {
     document
       .querySelectorAll<HTMLButtonElement>('.home-bento-card--cat[data-home-bento-cat]')
@@ -398,9 +458,11 @@ const recentBlogPosts = pickRecentBlogPosts(allPosts, HOME_BENTO_BLOG_MAX);
   }
 
   initHomeBentoBlogList();
+  initHomeBentoProfile();
   initHomeBentoCat();
   document.addEventListener('astro:page-load', () => {
     initHomeBentoBlogList();
+    initHomeBentoProfile();
     initHomeBentoCat();
   });
 </script>
