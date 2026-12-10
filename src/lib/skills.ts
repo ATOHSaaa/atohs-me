@@ -1,4 +1,7 @@
-/** `/skills` 以下をビルド・サイトマップに載せるまで false */
+/**
+ * true: `/skills/<slug>/` を生成し、サイトマップ用 OGP ルートに `/skills` を含める。
+ * false: 詳細ページは生成しない（本番・ビルドとも `/skills/<slug>/` は 404）。一覧 `/skills/` は静的ビルドに含まれる。
+ */
 export const SKILLS_SECTION_PUBLISHED = false;
 
 export type SkillCategoryId = 'website-development' | 'marketing' | 'creation';

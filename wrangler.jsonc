@@ -6,7 +6,7 @@
   "compatibility_date": "2025-06-01",
   "assets": {
     "directory": "./dist",
-    // Astro dist は directory 形式（page/index.html）。GitHub Pages と同様に 404.html を返す。
+    // Astro dist は directory 形式（page/index.html）。ルートの 404.html を HTTP 404 で返す（not_found_handling: 404-page）。
     // 末尾スラッシュ 301 はビルド後の dist/_redirects（generate-cloudflare-redirects.mjs）で付与。
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
