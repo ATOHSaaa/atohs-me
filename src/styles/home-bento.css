@@ -5,7 +5,7 @@
 :root {
   --home-bento-sidebar-width: clamp(228px, 21vw, 300px);
   --home-bento-gap: 20px;
-  --home-bento-radius: 22px;
+  --home-bento-radius: var(--radius-sm);
   --home-bento-border: #000;
   --home-bento-border-width: 2px;
   --home-bento-twitter-brand: #55acee;
@@ -219,6 +219,25 @@
   box-shadow: none;
   text-decoration: none;
   overflow: hidden;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a.home-bento-card--contact {
+    transition:
+      background-color 0.12s ease,
+      color 0.12s ease,
+      border-color 0.12s ease;
+  }
+
+  a.home-bento-card--contact:hover {
+    background-color: #000;
+    border-color: #000;
+    color: #fffefa;
+  }
+
+  a.home-bento-card--contact:hover .home-bento-card__sub {
+    color: color-mix(in srgb, #fffefa 72%, transparent);
+  }
 }
 
 article.home-bento-card {
