@@ -697,13 +697,13 @@ a.blog-tag:hover {
 }
 
 .blog-body h2 {
-  font-size: 1.5em;
+  font-size: 1.875rem; /* 30px — momosuke.dev prose-lg + text-3xl 相当 */
   margin-top: 48px;
   margin-bottom: 24px;
 }
 
 .blog-body h3 {
-  font-size: 1.2em;
+  font-size: 1.5rem; /* 24px — momosuke.dev text-2xl 相当 */
   margin-top: 44px;
   margin-bottom: 24px;
 }
